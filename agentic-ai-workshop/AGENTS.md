@@ -4,7 +4,7 @@ These rules keep the material consistent when several people edit it, by hand or
 with an AI assistant. They are requirements, not suggestions. `OUTLINE.md` holds
 the reasoning behind each one.
 
-## Audience
+## Audience profile: three ML tiers, uneven security awareness
 
 Computational biologists and bioinformaticians in a research core facility, in
 three tiers of background: most have no machine-learning knowledge, some have read
@@ -26,7 +26,7 @@ deliverable. Applies to MCP (Model Context Protocol), TCC (Transparency, Consent
 and Control), LLM (Large Language Model), API (Application Programming Interface),
 SSH (Secure Shell), DOI (Digital Object Identifier), and anything else.
 
-## The black box
+## The model stays a black box: no internal mechanism explained
 
 Do not explain how a model works internally. No attention, no training, no
 tokenisation, no parameters, no embeddings. The model is a text function that
@@ -36,7 +36,7 @@ that looks like intent lives outside it.
 Reasoning traces are fair game, because they are model output sitting in the
 context window. Describe them as generated text, never as a log of computation.
 
-## The one example
+## One teaching example only: the TACO slice of the recorded run
 
 Every act after the opening runs on the same slice of the recorded digest run: the
 TACO preprint, five beats, as listed in `OUTLINE.md`. Do not introduce a second
@@ -49,7 +49,7 @@ happen.
 
 Never show the full 34-call log on a slide. It is "the 34-call run" and one slice.
 
-## Vendor neutrality
+## No vendor or product named in slide content
 
 No product, company or model is named in slide content, titles, diagrams or
 handout text. The live run necessarily shows whatever product runs it; that is the
@@ -57,7 +57,7 @@ one place the name appears, it is not commented on, and it is never repeated on 
 slide. Do not rank, benchmark or compare tools, and never phrase anything as a
 recommendation.
 
-## Scope discipline
+## Topics in scope, and topics rejected in review
 
 In scope: what a harness is, what makes a model agentic, the agent loop dissected
 from the recorded run, tools and deferred tools, skills, reasoning traces, MCP,
@@ -68,7 +68,7 @@ prompt-writing tips, agent framework tutorials, legal advice, GDPR article
 walkthroughs, in-room hands-on exercises (no laptops), and building the mini agent
 in front of the room.
 
-## Files and formats
+## Format and offline constraints per folder
 
 - `presentation/` — offline HTML, vendored engine, no network at runtime, no
   webfonts, no analytics. Must open from a filesystem path with no server.
@@ -86,7 +86,7 @@ are separate material for separate sessions. Link to them as follow-up reading.
 Never copy their text into this workshop: two copies of one claim means one of
 them will go stale.
 
-## Numbers on the security slides
+## Claims must be checkable: a runnable command or a call number
 
 Every macOS claim must be reproducible by the presenter in under a minute, on a
 stock system. If a slide says a permission is inherited, the presenter has shown
@@ -96,7 +96,7 @@ Same rule for claims about the recorded run: if a slide says the model asked for
 something, that line is in the technical log, and the slide can point at the call
 number.
 
-## Tone
+## Tone: plain, non-alarmist, no fear framing
 
 Plain, non-alarmist, no hype, no fear framing. State what happens, then what it
 implies. The audience is professional and will discount anything that oversells.

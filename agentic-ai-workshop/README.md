@@ -17,7 +17,7 @@ Source material, in the repository root:
 - `session-technical-log-google_scholoar_digest.md` — all 34 tool calls, exact
   parameters, in order
 
-## For a new collaborator, read in this order
+## How a new collaborator should read this folder
 
 1. **`OUTLINE.md`** — the blueprint. Parameters, audience tiers, what is in and
    out of scope, the teaching slice, the storyline act by act, the document set,
@@ -26,7 +26,7 @@ Source material, in the repository root:
    by hand or with an AI assistant.
 3. The deliverable you are working on, below.
 
-## Layout
+## Folder layout and Diátaxis types
 
 | Path | Holds | Diátaxis type |
 |---|---|---|
@@ -41,7 +41,7 @@ Each subfolder's `README.md` states what belongs there and what does not. Respec
 that boundary: a runbook that starts explaining theory is the failure mode this
 split exists to prevent.
 
-## Status
+## What is written and what is still missing
 
 | Part | State |
 |---|---|
@@ -53,7 +53,7 @@ split exists to prevent.
 | Handout and checklist | not written |
 | Backgrounder | not written |
 
-## How to contribute
+## How to contribute and what review checks
 
 A pull request with a clear intention is enough. What helps review:
 
