@@ -1,0 +1,5 @@
+# JetBrains IDE project config
+.idea/
+
+# macOS
+.DS_Store
