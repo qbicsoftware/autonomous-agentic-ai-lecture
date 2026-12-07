@@ -10,7 +10,6 @@ A small, in-house sensitization project about **agentic (autonomous) AI**: what 
 
 ## What's inside
 - [**Understanding the Layers of the LLM Ecosystem**](LLM_Layers_Explanation.md) — A comprehensive guide that explains the four-layer model of the LLM ecosystem (Foundation Models, APIs, Agents, Applications) with concrete examples and decision frameworks. Provides foundational knowledge of the LLM landscape that underpins agentic AI security concepts.
-- [**Agentic AI Workshop**](agentic-ai-workshop/) — a self-contained 90-minute workshop (offline HTML deck, guided live build, take-home runbook and macOS hardening checklist) for colleagues with no machine-learning background. See its own [README](agentic-ai-workshop/README.md) for the blueprint and how to contribute.
 - A short lecture-style write-up introducing **autonomous agentic AI** concepts
 - An investigation-oriented narrative focused on **security concerns** (e.g., prompt injection, data exfiltration, plugin/integration risks)
 - Supporting notes/materials used to communicate these ideas in a compact format
