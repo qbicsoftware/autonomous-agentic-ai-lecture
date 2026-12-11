@@ -53,9 +53,9 @@ Then open <http://localhost:8000/>. Neither route touches the network.
 The folder holds the deck and its assets, which must stay together: `index.html`,
 `theme.css`, `fonts/` and the six images. Slide 04 uses
 `agentic_loop_react_overview.webp`, slide 11
-`agentic_loop_react_overview_with_tools_mcp_skills.webp`, slide 15
-`agentic_loop_react_overview_network_boundaries.webp`, slide 17
-`human_stressed_harness_approval.webp`, slide 18 `how-box-works.png` and slide 20
+`agentic_loop_react_overview_with_tools_mcp_skills.webp`, slide 11
+`agentic_loop_react_overview_network_boundaries.webp`, slide 14
+`human_stressed_harness_approval.webp`, slide 17 `how-box-works.png` and slide 19
 `santa_claus_pi_harness.webp`. Moving the HTML without the images leaves holes on those
 slides.
 
@@ -113,23 +113,21 @@ convenience, not a presenting one, and the browser's own scrollbar covers it.
 | 09 | Turn 2: the search, through an MCP server to bioRxiv | written |
 | 10 | The final turn: the LLM stops, or a limit stops it | written |
 | 11 | The loop extended: tools, MCP servers and skills | written |
-| 12 | Reasoning, and what it costs | title only |
-| 13 | Where a tool, a skill and an MCP server each land in the request | written |
-| 14 | What each one costs, and what each one grants | written |
-| 15 | What runs where, and under whose permissions | written |
-| 16 | What an agent can do and see | written |
-| 17 | “My harness asks before it acts” | written |
-| 18 | Putting it in a box: a policy with kernel enforcement | written |
-| 19 | References and further reading | written |
-| 20 | Thanks, and good luck | written |
+| 12 | Where a tool, a skill and an MCP server each land in the request | written |
+| 13 | What each one costs, and what each one grants | written |
+| 14 | What runs where, and under whose permissions | written |
+| 15 | What an agent can do and see | written |
+| 16 | “My harness asks before it acts” | written |
+| 17 | Putting it in a box: a policy with kernel enforcement | written |
+| 18 | References and further reading | written |
+| 19 | Thanks, and good luck | written |
 | — | Example slide: the pieces | reference sheet, delete before delivery |
 
-Slides 01 to 11 and 13 to 20 are written, and they are the model for the rest. Slide 12
-carries its title and nothing else, so far.
+Slides 01 to 11 and 12 to 19 are all written. The deck has no placeholder slides.
 
 The reference sheet comes last and is the one slide that is not delivered. Its footer says
-so — *reference sheet · not delivered* instead of a number — and nothing links to it. That is why the deck's own footers read `/ 20` while the HTML holds twenty-two
-sections: twenty numbered slides, the farewell, and the sheet.
+so — *reference sheet · not delivered* instead of a number — and nothing links to it. That is why the deck's own footers read `/ 19` while the HTML holds twenty-one sections:
+nineteen numbered slides, the farewell, and the sheet.
 
 Delete the sheet when the deck is done. Nothing else refers to it, so removing the section
 is enough; no renumbering follows.
@@ -179,7 +177,7 @@ are from that reply. If the date changes, re-run the query in the README's
 11 is the bridge to the rest of the deck. It shows the same loop as slide 04 with a
 panel added: tools and APIs, MCP servers, skills and workflows. The claim is narrow and
 deliberate — all three reach the LLM as text in the request, so choosing one is still a
-tool call and running it is still the harness. Slides 13 and 14 then take the three
+tool call and running it is still the harness. Slides 12 and 13 then take the three
 apart: where each one lands in the request, and what it costs there. Do not put the
 mechanics here; this slide is the map, not the territory.
 
@@ -221,8 +219,8 @@ it*, which is not.
 ## The four illustrations
 
 Four images, all 5440×3060 (the first three 16:9, the approval cartoon 16:9 too), all
-made with AI assistance. Slide 04 uses the plain loop, slide 11 the extended one, slide 15
-the boundaries, slide 17 the approval cartoon. Slide 18 uses a fifth image, which is not
+made with AI assistance. Slide 04 uses the plain loop, slide 11 the extended one, slide 14
+the boundaries, slide 16 the approval cartoon. Slide 17 uses a fifth image, which is not
 one of these: `how-box-works.png` is a diagram borrowed from Strands Box and is covered in
 its own section below.
 
@@ -235,7 +233,7 @@ They are placed differently on purpose.
   its right-hand panel carries a dozen small capability names — *Custom Code & Scripts*,
   *Remote Repos*, *Frontend / Backend*, *Multi-step Workflows*. At the 1.6 ratio those
   landed at a size nobody in the back row could read. Do not shrink it back.
-* **Slide 15** (`.figure.is-plate`, full width, centred) is alone on its row, because the
+* **Slide 14** (`.figure.is-plate`, full width, centred) is alone on its row, because the
   artwork already has three columns of its own. A sentence beside it would have been a
   fourth column, competing with the figure for the reader's first glance. The conclusion
   goes under the plate as a `.callout.is-wide`.
@@ -250,7 +248,7 @@ the way.
 
 ## The boundaries figure
 
-Slide 15 carries `agentic_loop_react_overview_network_boundaries.jpg` as a plate across
+Slide 14 carries `agentic_loop_react_overview_network_boundaries.webp` as a plate across
 the slide, with the conclusion as a `.callout.is-wide` underneath.
 
 ```html
@@ -278,7 +276,7 @@ The old `.zones` / `.zone-*` rules are gone, not left unused.
 
 ## The exposure ledger
 
-Slide 16. Five rows: an ordinary command on the left, what it hands over on the right.
+Slide 15. Five rows: an ordinary command on the left, what it hands over on the right.
 
 ```html
 <div class="expose">
@@ -316,7 +314,7 @@ clipboard needs none, because everyone in the room has a password on it right no
 
 ### What this slide has to do
 
-The audience arrives knowing where the boundaries are (slide 15) and leaves knowing why
+The audience arrives knowing where the boundaries are (slide 14) and leaves knowing why
 they matter. The chain is four links long, and every one has to be said:
 
 1. The harness is a program the person started, so it runs with their name.
@@ -340,7 +338,7 @@ of reach.
 
 ## The approval slide
 
-Slide 17 answers the claim the room makes at every workshop: *my harness asks before it
+Slide 16 answers the claim the room makes at every workshop: *my harness asks before it
 acts, so I am in control.* The claim is in the slide title, in quotation marks, because
 it is what somebody in the room is thinking. The slide does not quote it back below the
 title — doing both said the same sentence twice.
@@ -413,10 +411,10 @@ description of what the person is being asked, not as decoration.
 ## Tools, skills and MCP
 
 Two slides, and they answer two different questions that the audience asks in one
-breath. Slide 13 shows *what the LLM actually receives*. Slide 14 shows *what that costs,
+breath. Slide 12 shows *what the LLM actually receives*. Slide 13 shows *what that costs,
 and what it grants*.
 
-### Slide 13 — one request, three arrivals
+### Slide 12 — one request, three arrivals
 
 The slide is an annotated request body, the same component slide 07 uses, cut down to the
 two fields that matter.
@@ -457,7 +455,7 @@ claim, and it survives both examples.
 
 ### Why the skill is not `pdf-extract`
 
-The first version of slide 13 used a PDF-extraction skill, which is the example every
+The first version of slide 12 used a PDF-extraction skill, which is the example every
 skills announcement leads with. It is the wrong example here, and the reason is the
 slide's whole point.
 
@@ -482,7 +480,7 @@ use it, in that order, because that one line is the only thing the LLM matches o
 both halves: *apply immunological nomenclature and evidence standards* is what it does;
 *use when the task concerns immune cells, cytokines or vaccine data* is when.
 
-### Slide 14 — a table, and the overlap
+### Slide 13 — a table, and the overlap
 
 Three rows, four columns, and the only table in the deck set at body size.
 
@@ -511,7 +509,7 @@ audience had just been shown the door in the diagram above it.
 
 ## The box figure
 
-Slide 18 carries `how-box-works.png`, the diagram from the Strands Box README. It is not
+Slide 17 carries `how-box-works.png`, the diagram from the Strands Box README. It is not
 one of the deck’s own illustrations and must not be redrawn to match them: it is a borrowed
 figure, reproduced unmodified, and its job is to show what the project actually draws.
 
@@ -559,7 +557,7 @@ not from the README front page.
 
 It also keeps the caveat, in one clause: what the agent writes into your project is still
 yours to check. That is Strands Box’s own `docs/cli/limitations.md`, and it is the same
-warning as slide 16 — the box bounds what the agent can reach, not what it leaves behind.
+warning as slide 15 — the box bounds what the agent can reach, not what it leaves behind.
 A box slide that ends on "and now you are safe" would undo the previous four slides.
 
 Three claims were deliberately not made:
@@ -580,7 +578,7 @@ read `docs/cli/limitations.md` first.
 
 ## The farewell slide
 
-Slide 20 is one illustration, its caption, and the deck's own navy ground. There is no
+Slide 19 is one illustration, its caption, and the deck's own navy ground. There is no
 text of argument on it: eighteen slides have already made the argument, and a summary line
 here would be the nineteenth attempt at the same sentence.
 
@@ -614,7 +612,7 @@ four illustrations above: it illustrates nothing, which is the point of a farewe
 
 ## Sources and the references slide
 
-No slide carries a citation beyond a number. The numbered list is slide 19, and every marker
+No slide carries a citation beyond a number. The numbered list is slide 18, and every marker
 in the deck is a link to it.
 
 ```html
@@ -1272,7 +1270,7 @@ announces it and the reader knows why the sentence is set apart.
 stack resolves 600 and 700 to the same face — measured: a 600 and a 700 both set "x" at
 13.33px in Iowan Old Style, while 400 gives 12.19px — so bolding a clause changed nothing
 on screen while the markup claimed it did. If a sentence needs a part emphasised, it needs
-to be shorter. Slide 14's explanation moved into a `.note` under the take-home, which is
+to be shorter. Slide 13's explanation moved into a `.note` under the take-home, which is
 where the detail belongs.
 
 Two things this rules out. Do not put a take-home beside a figure in a narrow column — it
@@ -1370,7 +1368,7 @@ harness can act.
 
 Slide 10 defines both in a footnote, because *run* appears there for the first time and
 the room has only known *turn*. Keep that footnote if the wording around it changes:
-without it, "the run is over" reads as a synonym for "the turn is over", and slide 17's
+without it, "the run is over" reads as a synonym for "the turn is over", and slide 16's
 34-tool-call arithmetic stops making sense.
 
 ## Smaller pieces

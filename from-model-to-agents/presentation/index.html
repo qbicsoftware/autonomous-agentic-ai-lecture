@@ -25,12 +25,12 @@
 
   <div class="slide-foot">
     <span class="foot-num">From text to action</span>
-    <span class="foot-nav"><a href="#s1" rel="next">Start</a></span>
+    <span class="foot-nav"><span class="is-off">Previous</span><a href="#s1" rel="next">Next</a></span>
   </div>
 </header>
 
 
-<section class="slide" id="s1" style="--at: 5.00%">
+<section class="slide" id="s1" style="--at: 5.26%">
   <div class="slide-head">
     <h2 class="slide-title">What you see: a question, and an answer</h2>
   </div>
@@ -59,13 +59,13 @@
   </div>
 
   <div class="slide-foot">
-    <span class="foot-num">01 / 20</span>
-    <span class="foot-nav"><span class="is-off">Previous</span><a href="#s2" rel="next">Next</a></span>
+    <span class="foot-num">01 / 19</span>
+    <span class="foot-nav"><a href="#cover" rel="prev">Previous</a><a href="#s2" rel="next">Next</a></span>
   </div>
 </section>
 
 
-<section class="slide" id="s2" style="--at: 10.00%">
+<section class="slide" id="s2" style="--at: 10.53%">
   <div class="slide-head">
     <h2 class="slide-title">Introduction: from text to action</h2>
   </div>
@@ -140,13 +140,13 @@
   </div>
 
   <div class="slide-foot">
-    <span class="foot-num">02 / 20</span>
+    <span class="foot-num">02 / 19</span>
     <span class="foot-nav"><a href="#s1" rel="prev">Previous</a><a href="#s3" rel="next">Next</a></span>
   </div>
 </section>
 
 <!-- ================================================================ -->
-<section class="slide" id="s3" style="--at: 15.00%">
+<section class="slide" id="s3" style="--at: 15.79%">
   <div class="slide-head">
     <h2 class="slide-title">The agentic loop: what we mean by “agent”</h2>
   </div>
@@ -175,12 +175,12 @@
   </div>
 
   <div class="slide-foot">
-    <span class="foot-num">03 / 20</span>
+    <span class="foot-num">03 / 19</span>
     <span class="foot-nav"><a href="#s2" rel="prev">Previous</a><a href="#s4" rel="next">Next</a></span>
   </div>
 </section>
 
-<section class="slide" id="s4" style="--at: 20.00%">
+<section class="slide" id="s4" style="--at: 21.05%">
   <div class="slide-head">
     <h2 class="slide-title">ReAct: think, act, observe</h2>
   </div>
@@ -197,7 +197,7 @@
       </figure>
 
       <div>
-        <p class="lead">ReAct names the parts of the loop we just wrote<a class="ref" href="#s19">1</a></p>
+        <p class="lead">ReAct names the parts of the loop we just wrote<a class="ref" href="#s18">1</a></p>
 
         <p class="etym"><b>Re</b>asoning + <b>Act</b>ing =
           <b>ReAct</b></p>
@@ -208,19 +208,19 @@
           <li><b>observation</b> — what the harness hands back</li>
         </ul>
         <p class="note">Observation is the third step, and it is not in the name. Google
-          Cloud writes the three as reason, act, observe<a class="ref" href="#s19">2</a>.</p>
+          Cloud writes the three as reason, act, observe<a class="ref" href="#s18">2</a>.</p>
       </div>
     </div>
   </div>
 
   <div class="slide-foot">
-    <span class="foot-num">04 / 20</span>
+    <span class="foot-num">04 / 19</span>
     <span class="foot-nav"><a href="#s3" rel="prev">Previous</a><a href="#s5" rel="next">Next</a></span>
   </div>
 </section>
 
 <!-- ================================================================ -->
-<section class="slide" id="s5" style="--at: 25.00%">
+<section class="slide" id="s5" style="--at: 26.32%">
   <div class="slide-head">
     <h2 class="slide-title">Prerequisites of LLM and harness to become an agent</h2>
   </div>
@@ -254,12 +254,12 @@
   </div>
 
   <div class="slide-foot">
-    <span class="foot-num">05 / 20</span>
+    <span class="foot-num">05 / 19</span>
     <span class="foot-nav"><a href="#s4" rel="prev">Previous</a><a href="#s6" rel="next">Next</a></span>
   </div>
 </section>
 
-<section class="slide" id="s6" style="--at: 30.00%">
+<section class="slide" id="s6" style="--at: 31.58%">
   <div class="slide-head">
     <h2 class="slide-title">The setup: your first prompt</h2>
   </div>
@@ -305,18 +305,18 @@ skill: immunology-review</p>
   </div>
 
   <div class="slide-foot">
-    <span class="foot-num">06 / 20</span>
+    <span class="foot-num">06 / 19</span>
     <span class="foot-nav"><a href="#s5" rel="prev">Previous</a><a href="#s7" rel="next">Next</a></span>
   </div>
 </section>
 
-<section class="slide" id="s7" style="--at: 35.00%">
+<section class="slide" id="s7" style="--at: 36.84%">
   <div class="slide-head">
     <h2 class="slide-title">The request, as it actually leaves your machine</h2>
   </div>
 
   <div class="slide-body is-centred">
-    <p class="lead">The structured request, in JSON, to one provider’s endpoint<a class="ref" href="#s19">3</a>:</p>
+    <p class="lead">The structured request, in JSON, to one provider’s endpoint<a class="ref" href="#s18">3</a>:</p>
 
     <div class="pseudo is-code">
       <p class="pl"><span class="pc">POST https://api.example.com/v1/messages</span><span class="pn"></span></p>
@@ -343,13 +343,13 @@ skill: immunology-review</p>
   </div>
 
   <div class="slide-foot">
-    <span class="foot-num">07 / 20</span>
+    <span class="foot-num">07 / 19</span>
     <span class="foot-nav"><a href="#s6" rel="prev">Previous</a><a href="#s8" rel="next">Next</a></span>
   </div>
 </section>
 
 <!-- ================================================================ -->
-<section class="slide" id="s8" style="--at: 40.00%">
+<section class="slide" id="s8" style="--at: 42.11%">
   <div class="slide-head">
     <h2 class="slide-title">Turn 1: the LLM asks for an action</h2>
   </div>
@@ -385,13 +385,13 @@ skill: immunology-review</p>
   </div>
 
   <div class="slide-foot">
-    <span class="foot-num">08 / 20</span>
+    <span class="foot-num">08 / 19</span>
     <span class="foot-nav"><a href="#s7" rel="prev">Previous</a><a href="#s9" rel="next">Next</a></span>
   </div>
 </section>
 
 <!-- ================================================================ -->
-<section class="slide" id="s9" style="--at: 45.00%">
+<section class="slide" id="s9" style="--at: 47.37%">
   <div class="slide-head">
     <h2 class="slide-title">Turn 2: the search, through an MCP server to bioRxiv</h2>
   </div>
@@ -440,18 +440,18 @@ skill: immunology-review</p>
       two dates. Every hop after that is code somebody wrote, and you can read it.</p>
 
     <p class="note">MCP, the Model Context Protocol, is how a harness calls tools that
-      another program advertises<a class="ref" href="#s19">4</a>. This server needs no
+      another program advertises<a class="ref" href="#s18">4</a>. This server needs no
       key.</p>
   </div>
 
   <div class="slide-foot">
-    <span class="foot-num">09 / 20</span>
+    <span class="foot-num">09 / 19</span>
     <span class="foot-nav"><a href="#s8" rel="prev">Previous</a><a href="#s10" rel="next">Next</a></span>
   </div>
 </section>
 
 <!-- ================================================================ -->
-<section class="slide" id="s10" style="--at: 50.00%">
+<section class="slide" id="s10" style="--at: 52.63%">
   <div class="slide-head">
     <h2 class="slide-title">The final turn: the LLM stops, or a limit stops it</h2>
   </div>
@@ -504,17 +504,17 @@ skill: immunology-review</p>
 
     <p class="note">A <b>turn</b> is one request to the LLM and the reply to it. A
       <b>run</b> is everything from your prompt to the stop signal: many turns, one
-      task. Anthropic names the field stop_reason; OpenAI names it finish_reason<a class="ref" href="#s19">3</a>.</p>
+      task. Anthropic names the field stop_reason; OpenAI names it finish_reason<a class="ref" href="#s18">3</a>.</p>
   </div>
 
   <div class="slide-foot">
-    <span class="foot-num">10 / 20</span>
+    <span class="foot-num">10 / 19</span>
     <span class="foot-nav"><a href="#s9" rel="prev">Previous</a><a href="#s11" rel="next">Next</a></span>
   </div>
 </section>
 
 <!-- ================================================================ -->
-<section class="slide" id="s11" style="--at: 55.00%">
+<section class="slide" id="s11" style="--at: 57.89%">
   <div class="slide-head">
     <h2 class="slide-title">The loop extended: tools, MCP servers and skills</h2>
   </div>
@@ -537,33 +537,22 @@ skill: immunology-review</p>
           harness can hand the LLM.</p>
         <p class="figure-note">Tools are the built-in verbs. An MCP server adds verbs
           from another program. A skill is a written procedure, loaded when its one-line
-          description matches the job<a class="ref" href="#s19">5</a>.</p>
-        <p class="callout">All three arrive as text in the request. Slides 13 and 14 show
+          description matches the job<a class="ref" href="#s18">5</a>.</p>
+        <p class="callout">All three arrive as text in the request. Slides 12 and 13 show
           where each one lands, and what it costs there.</p>
       </div>
     </div>
   </div>
 
   <div class="slide-foot">
-    <span class="foot-num">11 / 20</span>
+    <span class="foot-num">11 / 19</span>
     <span class="foot-nav"><a href="#s10" rel="prev">Previous</a><a href="#s12" rel="next">Next</a></span>
   </div>
 </section>
 
-<!-- ================================================================ -->
-<section class="slide" id="s12" style="--at: 60.00%">
-  <div class="slide-head">
-    <h2 class="slide-title">Reasoning, and what it costs</h2>
-  </div>
-
-  <div class="slide-foot">
-    <span class="foot-num">12 / 20</span>
-    <span class="foot-nav"><a href="#s11" rel="prev">Previous</a><a href="#s13" rel="next">Next</a></span>
-  </div>
-</section>
 
 <!-- ================================================================ -->
-<section class="slide" id="s13" style="--at: 65.00%">
+<section class="slide" id="s12" style="--at: 63.16%">
   <div class="slide-head">
     <h2 class="slide-title">Where a tool, a skill and an MCP server each land in the
       request</h2>
@@ -593,18 +582,18 @@ skill: immunology-review</p>
       action. A skill arrives as prose in the system prompt and adds know-how only: it
       cannot do anything the tools below it cannot already do.</p>
 
-    <p class="note">Shapes follow the MCP tool definition<a class="ref" href="#s19">4</a>
-      and the three skill levels<a class="ref" href="#s19">5</a>.</p>
+    <p class="note">Shapes follow the MCP tool definition<a class="ref" href="#s18">4</a>
+      and the three skill levels<a class="ref" href="#s18">5</a>.</p>
   </div>
 
   <div class="slide-foot">
-    <span class="foot-num">13 / 20</span>
-    <span class="foot-nav"><a href="#s12" rel="prev">Previous</a><a href="#s14" rel="next">Next</a></span>
+    <span class="foot-num">12 / 19</span>
+    <span class="foot-nav"><a href="#s11" rel="prev">Previous</a><a href="#s13" rel="next">Next</a></span>
   </div>
 </section>
 
 <!-- ================================================================ -->
-<section class="slide" id="s14" style="--at: 70.00%">
+<section class="slide" id="s13" style="--at: 68.42%">
   <div class="slide-head">
     <h2 class="slide-title">What each one costs, and what each one grants</h2>
   </div>
@@ -650,13 +639,13 @@ skill: immunology-review</p>
   </div>
 
   <div class="slide-foot">
-    <span class="foot-num">14 / 20</span>
-    <span class="foot-nav"><a href="#s13" rel="prev">Previous</a><a href="#s15" rel="next">Next</a></span>
+    <span class="foot-num">13 / 19</span>
+    <span class="foot-nav"><a href="#s12" rel="prev">Previous</a><a href="#s14" rel="next">Next</a></span>
   </div>
 </section>
 
 <!-- ================================================================ -->
-<section class="slide" id="s15" style="--at: 75.00%">
+<section class="slide" id="s14" style="--at: 73.68%">
   <div class="slide-head">
     <h2 class="slide-title">What runs where, and under whose permissions</h2>
   </div>
@@ -681,13 +670,13 @@ skill: immunology-review</p>
   </div>
 
   <div class="slide-foot">
-    <span class="foot-num">15 / 20</span>
-    <span class="foot-nav"><a href="#s13" rel="prev">Previous</a><a href="#s16" rel="next">Next</a></span>
+    <span class="foot-num">14 / 19</span>
+    <span class="foot-nav"><a href="#s13" rel="prev">Previous</a><a href="#s15" rel="next">Next</a></span>
   </div>
 </section>
 
 <!-- ================================================================ -->
-<section class="slide" id="s16" style="--at: 80.00%">
+<section class="slide" id="s15" style="--at: 78.95%">
   <div class="slide-head">
     <h2 class="slide-title">What an agent can do and see</h2>
   </div>
@@ -741,13 +730,13 @@ skill: immunology-review</p>
   </div>
 
   <div class="slide-foot">
-    <span class="foot-num">16 / 20</span>
-    <span class="foot-nav"><a href="#s15" rel="prev">Previous</a><a href="#s17" rel="next">Next</a></span>
+    <span class="foot-num">15 / 19</span>
+    <span class="foot-nav"><a href="#s14" rel="prev">Previous</a><a href="#s16" rel="next">Next</a></span>
   </div>
 </section>
 
 <!-- ================================================================ -->
-<section class="slide" id="s17" style="--at: 85.00%">
+<section class="slide" id="s16" style="--at: 84.21%">
   <div class="slide-head">
     <h2 class="slide-title">“My harness asks before it acts”</h2>
   </div>
@@ -781,13 +770,13 @@ skill: immunology-review</p>
   </div>
 
   <div class="slide-foot">
-    <span class="foot-num">17 / 20</span>
-    <span class="foot-nav"><a href="#s16" rel="prev">Previous</a><a href="#s18" rel="next">Next</a></span>
+    <span class="foot-num">16 / 19</span>
+    <span class="foot-nav"><a href="#s15" rel="prev">Previous</a><a href="#s17" rel="next">Next</a></span>
   </div>
 </section>
 
 <!-- ================================================================ -->
-<section class="slide" id="s18" style="--at: 90.00%">
+<section class="slide" id="s17" style="--at: 89.47%">
   <div class="slide-head">
     <h2 class="slide-title">Putting it in a box: a policy with kernel enforcement</h2>
   </div>
@@ -800,7 +789,7 @@ skill: immunology-review</p>
                 Box, which checks each one against the policy it compiled, and stops the
                 denied ones there.">
       <figcaption>Figure: how Strands Box works (strands-agents/box on GitHub),
-        reproduced unmodified<a class="ref" href="#s19">7</a>. The agent runs in an OS
+        reproduced unmodified<a class="ref" href="#s18">7</a>. The agent runs in an OS
         sandbox inside the box; Box checks each request against your policy before it
         reaches files, commands, the network or MCP tools, and denied requests stop
         there.</figcaption>
@@ -814,12 +803,12 @@ skill: immunology-review</p>
   </div>
 
   <div class="slide-foot">
-    <span class="foot-num">18 / 20</span>
-    <span class="foot-nav"><a href="#s17" rel="prev">Previous</a><a href="#s19" rel="next">Next</a></span>
+    <span class="foot-num">17 / 19</span>
+    <span class="foot-nav"><a href="#s16" rel="prev">Previous</a><a href="#s18" rel="next">Next</a></span>
   </div>
 </section>
 
-<section class="slide" id="s19" style="--at: 95.00%">
+<section class="slide" id="s18" style="--at: 94.74%">
   <div class="slide-head">
     <h2 class="slide-title">References and further reading</h2>
   </div>
@@ -887,13 +876,13 @@ skill: immunology-review</p>
   </div>
 
   <div class="slide-foot">
-    <span class="foot-num">19 / 20</span>
-    <span class="foot-nav"><a href="#s18" rel="prev">Previous</a><a href="#s20" rel="next">Next</a></span>
+    <span class="foot-num">18 / 19</span>
+    <span class="foot-nav"><a href="#s17" rel="prev">Previous</a><a href="#s19" rel="next">Next</a></span>
   </div>
 </section>
 
 <!-- ================================================================ -->
-<section class="slide close dark" id="s20" style="--at: 100.00%">
+<section class="slide close dark" id="s19" style="--at: 100.00%">
   <div class="slide-head">
     <h2 class="slide-title">Thanks, and good luck</h2>
   </div>
@@ -912,12 +901,12 @@ skill: immunology-review</p>
   </div>
 
   <div class="slide-foot">
-    <span class="foot-num">20 / 20</span>
-    <span class="foot-nav"><a href="#s19" rel="prev">Previous</a><a href="#s21" rel="next">Next</a></span>
+    <span class="foot-num">19 / 19</span>
+    <span class="foot-nav"><a href="#s18" rel="prev">Previous</a><a href="#s20" rel="next">Next</a></span>
   </div>
 </section>
 
-<section class="slide" id="s21" style="--at: 100.00%">
+<section class="slide" id="s20" style="--at: 100.00%">
   <div class="slide-head">
     <h2 class="slide-title">Example slide: the pieces</h2>
   </div>
@@ -978,12 +967,18 @@ skill: immunology-review</p>
     </div>
 
     <div class="ramp">
-      <div><i></i><span>#0F325E</span></div>
-      <div><i></i><span>#005E8A</span></div>
-      <div><i></i><span>#008B9D</span></div>
-      <div><i></i><span>#00B696</span></div>
-      <div><i></i><span>#84DC7E</span></div>
-      <div><i></i><span>#F9F871</span></div>
+      <div><i></i><span>#0F325E</span>
+  </div>
+      <div><i></i><span>#005E8A</span>
+  </div>
+      <div><i></i><span>#008B9D</span>
+  </div>
+      <div><i></i><span>#00B696</span>
+  </div>
+      <div><i></i><span>#84DC7E</span>
+  </div>
+      <div><i></i><span>#F9F871</span>
+  </div>
     </div>
 
     <p class="note">The palette ramp above was generated with mycolor.space from
@@ -992,7 +987,7 @@ skill: immunology-review</p>
   </div>
   <div class="slide-foot">
     <span class="foot-num">reference sheet · not delivered</span>
-    <span class="foot-nav"><a href="#s20" rel="prev">Previous</a><span class="is-off">Next</span></span>
+    <span class="foot-nav"><a href="#s19" rel="prev">Previous</a><span class="is-off">Next</span></span>
   </div>
 </section>
 
