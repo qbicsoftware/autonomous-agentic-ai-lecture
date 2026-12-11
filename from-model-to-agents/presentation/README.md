@@ -838,6 +838,39 @@ there, and half the heads end up on the wrong end of the line.
 The stub is 3px and the head 13px wide. That is deliberate: at three metres the
 direction of travel is the information, and a hairline does not survive a projector.
 
+### The arrow has to end where the panel begins
+
+`--cross-w` is the shaft's length, and getting it wrong is invisible until you look
+closely, because the error is one pixel:
+
+```css
+--cross-w: calc(var(--thread-gap) + var(--lane-pad) + 1px);
+```
+
+An arrow runs from one panel's **content** edge to the next panel's **border-box**
+edge. That is three terms: the gap, the padding it has to cross, and the 1px border
+it has to reach. Leaving the border out ends every shaft one pixel short, and the
+gap reads as a near miss rather than a joint.
+
+The head is a separate problem, and it has two answers because the two cases end
+in different places:
+
+| Class | Apex lands on | Offset |
+|---|---|---|
+| `.is-out` | the far end of the shaft | `-1 * var(--cross-w)` |
+| `.is-in` | **this** panel's content edge | `-1 * var(--head-w)` |
+
+`.is-in` used to be offset by 2px, which put eleven pixels of arrowhead on top of
+the bubble's reading edge. Backing it off by the head's own width puts the apex on
+the content edge and the base in the padding, in the empty strip beside the card,
+so the arrow touches the panel without touching its content. `--head-w` is declared
+on `.thread-item` for exactly this reason: the base offset and the border width are
+the same number, and stating it once means they cannot drift apart.
+
+`margin-top: -1.5px` centres the 3px shaft, not `-1px`. One and a half pixels is
+half the height; a whole pixel leaves the shaft half a pixel above the head's
+centre line, which is visible at 4× zoom and not otherwise.
+
 ### Panels
 
 `align-items: stretch` makes the three panels one height, so the flow reads across

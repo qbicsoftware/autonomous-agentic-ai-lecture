@@ -120,9 +120,11 @@
 
   --measure: 64ch;             /* line length ceiling */
   --thread-gap: clamp(22px, 2.2vw, 40px);  /* the gap between any two panels */
-  /* An arrow spans one gap plus one panel's padding: from a panel's content edge
-     to the next panel's border. One number, used four ways below. */
-  --cross-w: calc(var(--thread-gap) + var(--lane-pad));
+  /* An arrow spans one gap, one panel's padding and one panel's side border:
+     from a panel's content edge to the next panel's border-box edge. The 1px
+     border is in the sum, because a shaft that stops at the padding edge ends
+     one pixel short of the panel it reaches and the gap reads as a mistake. */
+  --cross-w: calc(var(--thread-gap) + var(--lane-pad) + 1px);
   --lane-pad: clamp(10px, 1.2vw, 18px);    /* padding inside the hub */
   --pad-x: clamp(28px, 5.4vw, 104px);
   --pad-y: clamp(24px, 4.6vh, 56px);
@@ -669,6 +671,7 @@ code, .mono {
 /* --- a step inside a panel ----------------------------------------------- */
 
 .thread-item {
+  --head-w: 13px;              /* the arrowhead's length; its base sits this far back */
   position: relative;
   display: flex;
   flex-direction: column;
@@ -705,7 +708,7 @@ code, .mono {
   top: 50%;
   width: var(--cross-w);
   height: 3px;
-  margin-top: -1px;
+  margin-top: -1.5px;           /* half the height, or a 3px line sits half a pixel high */
   background: var(--blue);      /* 6.89:1 on paper, AA */
   border-radius: 2px;
 }
@@ -720,25 +723,37 @@ code, .mono {
 .frame-you .thread-item::after  { right: calc(-1 * var(--cross-w)); }
 .frame-llm .thread-item::after  { left:  calc(-1 * var(--cross-w)); }
 
-/* Leaving the left column: destination is the middle, so the head sits there. */
+/* The head's apex always sits on the far end of its own shaft, so the two read as
+   one shape rather than a line with a triangle near it. Two cases, and the offset
+   is the only thing that differs:
+
+     .is-out  the far end is the next panel's edge  →  back off by --cross-w
+     .is-in   the far end is this panel's own edge  →  back off by --head-w
+
+   Backing .is-in off by --head-w is what keeps the head out of the panel: the
+   apex lands on the content edge and the base falls in the padding, in the empty
+   strip beside the card. Backing it off by 2px instead drew eleven pixels of
+   arrow on top of the bubble, which is what the deck shipped with. */
+
+/* Leaving the left column: the head sits at the far end, pointing right. */
 .frame-you .thread-item.is-out::before {
-  right: calc(-1 * var(--cross-w) - 2px);
-  border-left: 13px solid var(--blue);
+  right: calc(-1 * var(--cross-w));
+  border-left: var(--head-w) solid var(--blue);
 }
-/* Arriving in the left column: destination is this panel, so the head sits here. */
+/* Arriving in the left column: the head sits at this panel's edge, pointing left. */
 .frame-you .thread-item.is-in::before {
-  right: -2px;
-  border-right: 13px solid var(--blue);
+  right: calc(-1 * var(--head-w));
+  border-right: var(--head-w) solid var(--blue);
 }
-/* Leaving the right column: destination is the middle again. */
+/* Leaving the right column: the head sits at the far end, pointing left. */
 .frame-llm .thread-item.is-out::before {
-  left: calc(-1 * var(--cross-w) - 2px);
-  border-right: 13px solid var(--blue);
+  left: calc(-1 * var(--cross-w));
+  border-right: var(--head-w) solid var(--blue);
 }
-/* Arriving in the right column: destination is this panel. */
+/* Arriving in the right column: the head sits at this panel's edge, pointing right. */
 .frame-llm .thread-item.is-in::before {
-  left: -2px;
-  border-left: 13px solid var(--blue);
+  left: calc(-1 * var(--head-w));
+  border-left: var(--head-w) solid var(--blue);
 }
 
 /* A step that happens wholly inside one panel: no line, no head. */
