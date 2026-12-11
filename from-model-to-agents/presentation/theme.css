@@ -1657,6 +1657,40 @@ code, .mono {
 
 /* Boldness is spent here, once: the whole ramp laid down in one band, on the
    dark end of its own palette. Every other slide stays quiet. */
+/* The cover's credit block: who, which identity, which licence. Three items on one line,
+   because they are one statement about provenance, and a slide that opens with three
+   stacked lines of small print reads as a legal notice rather than a title.
+   On navy: on-navy-soft is 8.80:1, AAA. The two links take the same ink as the author so
+   the line stays one object; the underline appears on hover only. */
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4em 0;
+  margin-top: clamp(18px, 3.4vh, 40px);
+  font-family: var(--mono);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--on-navy-soft);        /* 8.80:1 on navy, AAA */
+}
+.cover-author { font-weight: 600; }
+/* A middot between the items. Without it the line reads as one run-on string —
+   "Sven Fillinger ORCID 0000-… CC BY 4.0" — and the identifier looks like part of the
+   name. Drawn with a pseudo-element so the markup stays three clean items and a screen
+   reader does not announce a bullet. */
+.cover-meta > * + *::before {
+  content: "·";
+  margin: 0 0.7em;                   /* both sides, or the dot hugs the item before it */
+  color: var(--on-navy-muted);       /* 5.98:1 on navy, AA */
+  font-weight: 400;
+}
+.cover-meta a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.cover-meta a:hover { border-bottom-color: currentColor; }
+
 /* The cover has no slide head and no index any more, so the title block is the whole
    body. Two rows: that block, and the footer. The block is centred in its field rather
    than pushed to the bottom, because an empty lower half under a title reads as a slide

@@ -1469,7 +1469,7 @@ two rules together.
 
 ## The cover
 
-One title, one subtitle, and the footer. Nothing else.
+A title, a subtitle, a credit line, and the footer.
 
 ```html
 <header class="slide cover dark" id="cover" style="--at: 0%">
@@ -1477,10 +1477,29 @@ One title, one subtitle, and the footer. Nothing else.
     <h1 class="cover-title">From text to action</h1>
     <p class="cover-sub">What an agent is, what it can reach, and where the
       boundaries belong.</p>
+
+    <p class="cover-meta">
+      <span class="cover-author">Sven Fillinger</span>
+      <a class="cover-orcid" href="https://orcid.org/0000-0001-8835-2219"
+         rel="author me">ORCID 0000-0001-8835-2219</a>
+      <a class="cover-licence" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+    </p>
   </div>
   <div class="slide-foot">…</div>
 </header>
 ```
+
+The credit line is one row of mono, because it is metadata rather than prose: who wrote it,
+which identity to cite, which licence. The items are separated by a middot drawn with
+`.cover-meta > * + *::before`, not typed into the markup, so the HTML stays three clean
+items and a screen reader does not announce a bullet.
+
+`rel="author me"` on the ORCID link says both things at once: it identifies the author and
+claims this page as the person's own work.
+
+The licence wording matches the repository's root `README.md` — CC BY 4.0, linking to the
+same deed. If one changes, change the other; a deck that disagrees with its own repository
+about its licence is worse than one that omits it.
 
 `.cover .slide-body { justify-content: center }` holds the block mid-slide. Two other
 arrangements were tried and rejected: pinned to the bottom left a dead field above the
