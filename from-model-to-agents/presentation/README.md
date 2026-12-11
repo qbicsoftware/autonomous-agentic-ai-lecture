@@ -7,7 +7,8 @@ no network.
 presentation/
 ├── index.html   the deck: one <section class="slide"> per slide
 ├── theme.css    everything visual, including the palette and type scale
-└── fonts/       the two typefaces, shipped: 596 KB, already in woff2
+├── fonts/       the two typefaces, shipped: 596 KB, already in woff2
+└── *.webp       five illustrations at 2560×1440, 1.2 MB in total
 ```
 
 ## Published
@@ -49,13 +50,36 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000/>. Neither route touches the network.
 
-The folder holds eight files that must stay together: `index.html`, `theme.css` and the
-six images. Slide 04 uses `agentic_loop_react_overview.jpg`, slide 11
-`agentic_loop_react_overview_with_tools_mcp_skills.jpg`, slide 15
-`agentic_loop_react_overview_network_boundaries.jpg`, slide 17
-`human_stressed_harness_approval.jpg`, slide 18 `how-box-works.png` and slide 20
-`santa_claus_pi_harness.jpg`. Moving the HTML without the images leaves holes on those
+The folder holds the deck and its assets, which must stay together: `index.html`,
+`theme.css`, `fonts/` and the six images. Slide 04 uses
+`agentic_loop_react_overview.webp`, slide 11
+`agentic_loop_react_overview_with_tools_mcp_skills.webp`, slide 15
+`agentic_loop_react_overview_network_boundaries.webp`, slide 17
+`human_stressed_harness_approval.webp`, slide 18 `how-box-works.png` and slide 20
+`santa_claus_pi_harness.webp`. Moving the HTML without the images leaves holes on those
 slides.
+
+## The images
+
+Five illustrations are WebP at 2560×1440, 1.2 MB together. They were 33 MB of 5440×3060
+JPEG until the deck was published.
+
+The source images were 5440px wide, and the deck never displays one larger than about
+1400 CSS px — the plates are capped by height (`min(54vh, 580px)` and friends), so a taller
+viewport does not make them wider. 2560 is roughly 2× the widest rendering, which keeps them
+sharp on a retina projector and costs a fifth of the pixels.
+
+`cwebp -q 82 -m 6 -resize 2560 0` on each. Quality 82 was chosen by looking: the smallest
+label in the extended ReAct plate (*Host Resources & Enterprise Context*) is still crisp at
+display size. Nothing was sharpened, and no alpha channel was needed.
+
+**The sixth image stays PNG.** `how-box-works.png` is the Strands Box figure, and its caption
+says *reproduced unmodified* with a licence reference. Re-encoding it would make that
+sentence false, and it is already only 50 KB — the same size as the WebP would be.
+
+Keep the originals outside the repository if you ever need to re-export. Re-encoding from
+the 2560px WebP loses the source detail, and the files no longer exist in git history except
+as JPEGs in commit `ee2ed44`.
 
 ## Navigating
 
