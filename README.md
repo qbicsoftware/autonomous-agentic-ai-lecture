@@ -9,6 +9,7 @@ A small, in-house sensitization project about **agentic (autonomous) AI**: what 
 > It is intended as an **impulse for discussion** and internal awareness building.
 
 ## What's inside
+- [**From text to action — the slide deck**](https://qbicsoftware.github.io/autonomous-agentic-ai-lecture/) — the 19-slide talk this repository supports, readable in any browser, no install needed. Sources on the last slide.
 - [**Understanding the Layers of the LLM Ecosystem**](LLM_Layers_Explanation.md) — A comprehensive guide that explains the four-layer model of the LLM ecosystem (Foundation Models, APIs, Agents, Applications) with concrete examples and decision frameworks. Provides foundational knowledge of the LLM landscape that underpins agentic AI security concepts.
 - A short lecture-style write-up introducing **autonomous agentic AI** concepts
 - An investigation-oriented narrative focused on **security concerns** (e.g., prompt injection, data exfiltration, plugin/integration risks)
@@ -30,8 +31,8 @@ Read the lecture notes in this folder from top to bottom. The material is design
 this repository supports, published as a web deck.
 
 It is one HTML file, one stylesheet and a folder of fonts: no build step, no JavaScript, no
-network requests. `Page Down` and the space bar move one slide; the `Previous` and `Next`
-links in each footer jump. Press `F11` for fullscreen.
+network requests of its own. `Page Down` and the space bar move one slide; the `Previous`
+and `Next` links in each footer jump. Press `F11` for fullscreen.
 
 Sources are on the last slide. The deck names no product in its argument, and the readings
 that back its claims are listed there with links.
