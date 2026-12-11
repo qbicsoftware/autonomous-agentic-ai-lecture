@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From text to action</title>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<!--
+  From text to action — slide deck.
+  Open this file in any browser, or serve the folder with
+  `python3 -m http.server` and open index.html. No network, no build step.
+  Page Down and the space bar scroll one slide; the footer links jump.
+  Slide 13 is a reference sheet for the theme — delete it before delivery.
+-->
+
+<!-- ============================================================ COVER === -->
+<header class="slide cover dark" id="cover" style="--at: 0%">
+  <div class="slide-body">
+    <h1 class="cover-title">From text to action</h1>
+    <p class="cover-sub">What an agent is, what it can reach, and where the
+      boundaries belong.</p>
+  </div>
+
+  <div class="slide-foot">
+    <span class="foot-num">From text to action</span>
+    <span class="foot-nav"><a href="#s1" rel="next">Start</a></span>
+  </div>
+</header>
+
+
+<section class="slide" id="s1" style="--at: 5.00%">
+  <div class="slide-head">
+    <h2 class="slide-title">What you see: a question, and an answer</h2>
+  </div>
+
+  <div class="slide-body is-centred">
+    <div class="col">
+      <div class="transcript">
+        <div class="turn is-you">
+          <span class="turn-who">You</span>
+          <p class="turn-said">What is today’s date and current time?</p>
+        </div>
+
+        <div class="turn is-app">
+          <span class="turn-who">The app</span>
+          <p class="turn-said">Today is Tuesday, 8 December 2026, and the local
+            time is 13:26.</p>
+        </div>
+      </div>
+
+      <p class="puzzle">An LLM only produces text. It has no clock, no disk and
+        no network. So how did it answer that?</p>
+
+      <p class="note">You see answers like this in ChatGPT,
+        Claude Code, OpenCode, Pi or ZooCode every day.</p>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="foot-num">01 / 20</span>
+    <span class="foot-nav"><span class="is-off">Previous</span><a href="#s2" rel="next">Next</a></span>
+  </div>
+</section>
+
+
+<section class="slide" id="s2" style="--at: 10.00%">
+  <div class="slide-head">
+    <h2 class="slide-title">Introduction: from text to action</h2>
+  </div>
+
+  <div class="slide-body is-centred">
+    <div class="thread">
+      <!-- You ------------------------------------------------------------ -->
+      <div class="frame frame-you">
+        <span class="frame-head">You
+          <span class="frame-where">in the application</span></span>
+
+        <div class="thread-item is-out">
+          <span class="thread-tag">1 &middot; you send the prompt</span>
+          <div class="turn is-you">
+            <p class="turn-said">What is today’s date and current time?</p>
+          </div>
+        </div>
+
+        <div class="thread-item is-in">
+          <span class="thread-tag">7 &middot; you get the answer</span>
+          <div class="turn is-app">
+            <p class="turn-said">Today is Tuesday, 8 December 2026, and the local
+              time is 13:26.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- The harness ---------------------------------------------------- -->
+      <div class="frame frame-harness">
+        <span class="frame-head">The harness
+          <span class="frame-where">a program on your computer</span></span>
+
+        <div class="thread-item no-cross">
+          <span class="thread-tag">4 &middot; the harness runs it</span>
+          <p class="thread-card is-run"><span class="run-line">$ date "+DATE: %Y-%m-%d%nTIME: %H:%M:%S"</span><span class="run-out">DATE: 2026-12-08</span><span class="run-out">TIME: 13:26:33</span></p>
+        </div>
+      </div>
+
+      <!-- The LLM -------------------------------------------------------- -->
+      <div class="frame frame-llm">
+        <span class="frame-head">The LLM
+          <span class="frame-where">at the provider, over the network</span></span>
+
+        <div class="thread-item is-in">
+          <span class="thread-tag">2 &middot; the prompt arrives as text</span>
+          <p class="thread-card is-text">"What is today’s date and current
+            time?"</p>
+        </div>
+
+        <div class="thread-item is-out">
+          <span class="thread-tag">3 &middot; it asks for the command</span>
+          <p class="thread-card is-text">{"tool": "bash", "command":<br>
+            &nbsp;"date +&#92;"DATE: %Y-%m-%d%nTIME: %H:%M:%S&#92;""}</p>
+        </div>
+
+        <div class="thread-item is-in">
+          <span class="thread-tag">5 &middot; the output goes back</span>
+          <p class="thread-card is-text">"DATE: 2026-12-08<br>&nbsp;TIME: 13:26:33"</p>
+        </div>
+
+        <div class="thread-item is-out">
+          <span class="thread-tag">6 &middot; it writes the reply</span>
+          <p class="thread-card is-text">"Today is Tuesday, 8 December 2026, and
+            the local time is 13:26."</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="verdict"><span class="takeaway-label">Take away</span>
+      The harness is the interface between you, your machine and the LLM. It is the only
+      part that can act.</p>
+  </div>
+
+  <div class="slide-foot">
+    <span class="foot-num">02 / 20</span>
+    <span class="foot-nav"><a href="#s1" rel="prev">Previous</a><a href="#s3" rel="next">Next</a></span>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<section class="slide" id="s3" style="--at: 15.00%">
+  <div class="slide-head">
+    <h2 class="slide-title">The agentic loop: what we mean by “agent”</h2>
+  </div>
+
+  <div class="slide-body is-centred">
+    <p class="lead">The harness is a program that implements a loop:</p>
+
+    <div class="pseudo is-loop">
+      <p class="pl"><span class="pc is-key">prompt = ask the user what they want</span><span class="pn"><span class="who is-you">you</span></span></p>
+      <p class="pl"><span class="pc">context = [system prompt, tool list, prompt]</span><span class="pn"><span class="who is-harness">harness</span></span></p>
+      <p class="pl"><span class="pc"></span><span class="pn"></span></p>
+      <p class="pl"><span class="pc is-key">repeat:</span><span class="pn"><span class="who is-harness">harness</span></span></p>
+      <p class="pl"><span class="pc">    reply = send context to the LLM</span><span class="pn"><span class="who is-harness">harness</span></span></p>
+      <p class="pl"><span class="pc">    if reply is a request for an action:</span><span class="pn"><span class="who is-llm">LLM</span></span></p>
+      <p class="pl"><span class="pc">        result = run it on this machine</span><span class="pn"><span class="who is-harness">harness</span></span></p>
+      <p class="pl"><span class="pc">        context += [request, result]</span><span class="pn"><span class="who is-harness">harness</span></span></p>
+      <p class="pl"><span class="pc">        and go again</span><span class="pn">nobody is asked</span></p>
+      <p class="pl"><span class="pc">    else:</span><span class="pn"><span class="who is-llm">LLM</span></span></p>
+      <p class="pl"><span class="pc">        stop, and hand the reply back</span><span class="pn"><span class="who is-harness">harness</span></span></p>
+    </div>
+
+    <p class="verdict"><span class="takeaway-label">Take away</span>
+      An LLM inside a loop like this one — acting through tools, choosing its own next
+      step, and asking nobody in between — is what people mean by an agent.</p>
+
+  </div>
+
+  <div class="slide-foot">
+    <span class="foot-num">03 / 20</span>
+    <span class="foot-nav"><a href="#s2" rel="prev">Previous</a><a href="#s4" rel="next">Next</a></span>
+  </div>
+</section>
+
+<section class="slide" id="s4" style="--at: 20.00%">
+  <div class="slide-head">
+    <h2 class="slide-title">ReAct: think, act, observe</h2>
+  </div>
+
+  <div class="slide-body is-centred">
+    <div class="figure-split">
+      <figure class="figure">
+        <img src="agentic_loop_react_overview.jpg"
+             alt="ReAct loop: the LLM thinks, then acts by emitting a tool call; the harness
+                  runs the tool and returns the result; the result goes back to the LLM,
+                  which thinks again.">
+        <figcaption>Figure: the ReAct loop. Made with AI assistance from a human
+          prompt.</figcaption>
+      </figure>
+
+      <div>
+        <p class="lead">ReAct names the parts of the loop we just wrote<a class="ref" href="#s19">1</a></p>
+
+        <p class="etym"><b>Re</b>asoning + <b>Act</b>ing =
+          <b>ReAct</b></p>
+
+        <ul class="gloss-list">
+          <li><b>reasoning</b> — the LLM "thinking"</li>
+          <li><b>acting</b> — the tool call</li>
+          <li><b>observation</b> — what the harness hands back</li>
+        </ul>
+        <p class="note">Observation is the third step, and it is not in the name. Google
+          Cloud writes the three as reason, act, observe<a class="ref" href="#s19">2</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="foot-num">04 / 20</span>
+    <span class="foot-nav"><a href="#s3" rel="prev">Previous</a><a href="#s5" rel="next">Next</a></span>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<section class="slide" id="s5" style="--at: 25.00%">
+  <div class="slide-head">
+    <h2 class="slide-title">Prerequisites of LLM and harness to become an agent</h2>
+  </div>
+
+  <div class="slide-body is-centred">
+    <div class="split">
+      <div class="col">
+        <p class="code-caption">Trained into the LLM</p>
+        <p class="prose">A model that has only written prose cannot ask for an action
+          in a form a program can read. That had to be learned, and it is why the
+          request goes out as <code>structured data</code> (<i>agentic</i>).</p>
+        <pre class="code"><code>{"tool": "bash",
+ "arguments": {"command": "date +%F"}}</code></pre>
+
+        <p class="note">Each provider spells this object differently. The harness
+          translates.</p>
+      </div>
+
+      <div class="col">
+        <p class="code-caption">Built into the harness</p>
+        <ul class="bullets">
+          <li>The loop itself, which turns one answer into the next request.</li>
+          <li>The list of tools it offers, and the shape of each one.</li>
+          <li>The run, and the record of what came back.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="verdict"><span class="takeaway-label">Take away</span>
+      The LLM is trained, the harness is stable code. Both together form a functional agent.</p>
+  </div>
+
+  <div class="slide-foot">
+    <span class="foot-num">05 / 20</span>
+    <span class="foot-nav"><a href="#s4" rel="prev">Previous</a><a href="#s6" rel="next">Next</a></span>
+  </div>
+</section>
+
+<section class="slide" id="s6" style="--at: 30.00%">
+  <div class="slide-head">
+    <h2 class="slide-title">The setup: your first prompt</h2>
+  </div>
+
+  <div class="slide-body is-centred">
+    <p class="lead">What you type is the last line of a much longer document.</p>
+
+    <div class="stack">
+      <div class="stack-row">
+        <span class="stack-name">System prompt
+          <span class="stack-from">written by the harness vendor</span></span>
+        <p class="stack-eg">"You are a research assistant.
+ Prefer the tools listed below and
+ ask before you delete anything."</p>
+      </div>
+
+      <div class="stack-row">
+        <span class="stack-name">Tool definitions
+          <span class="stack-from">collected by the harness</span></span>
+        <p class="stack-eg">{"name": "bash",
+ "description": "Run a shell command",
+ "parameters": {"command": "string"}}</p>
+      </div>
+
+      <div class="stack-row">
+        <span class="stack-name">Skills and MCP
+          <span class="stack-from">your folders, your servers</span></span>
+        <p class="stack-eg">mcp__bioRxiv__search_preprints
+skill: immunology-review</p>
+      </div>
+
+      <div class="stack-row is-yours">
+        <span class="stack-name">Your prompt
+          <span class="stack-from">the only part you typed</span></span>
+        <p class="stack-eg">"What is today’s date and current time?"</p>
+      </div>
+    </div>
+
+    <p class="stack-total">All four are concatenated and sent as one request.</p>
+
+    <p class="note">The system prompt alone runs from a few paragraphs to several
+      pages, and changes between releases.</p>
+  </div>
+
+  <div class="slide-foot">
+    <span class="foot-num">06 / 20</span>
+    <span class="foot-nav"><a href="#s5" rel="prev">Previous</a><a href="#s7" rel="next">Next</a></span>
+  </div>
+</section>
+
+<section class="slide" id="s7" style="--at: 35.00%">
+  <div class="slide-head">
+    <h2 class="slide-title">The request, as it actually leaves your machine</h2>
+  </div>
+
+  <div class="slide-body is-centred">
+    <p class="lead">The structured request, in JSON, to one provider’s endpoint<a class="ref" href="#s19">3</a>:</p>
+
+    <div class="pseudo is-code">
+      <p class="pl"><span class="pc">POST https://api.example.com/v1/messages</span><span class="pn"></span></p>
+      <p class="pl"><span class="pc">{</span><span class="pn"></span></p>
+      <p class="pl"><span class="pc">  <span class="k">"model"</span>: "…",</span><span class="pn">the LLM</span></p>
+      <p class="pl"><span class="pc">  <span class="k">"system"</span>: "You are a research assistant. … 2,400 words …",</span><span class="pn">system prompt + skill index</span></p>
+      <p class="pl"><span class="pc">  <span class="k">"tools"</span>: [</span><span class="pn"></span></p>
+      <p class="pl"><span class="pc">    {"name": "bash",</span><span class="pn"></span></p>
+      <p class="pl"><span class="pc">     "description": "Run a shell command and return its output.",</span><span class="pn"></span></p>
+      <p class="pl"><span class="pc">     <span class="k">"input_schema"</span>: {"type": "object",</span><span class="pn">argument schema</span></p>
+      <p class="pl"><span class="pc">                      "properties": {"command": {"type": "string"}},</span><span class="pn"></span></p>
+      <p class="pl"><span class="pc">                      "required": ["command"]}},</span><span class="pn"></span></p>
+      <p class="pl"><span class="pc">    … and the rest, each of them this long …</span><span class="pn"></span></p>
+      <p class="pl"><span class="pc">  ],</span><span class="pn"></span></p>
+      <p class="pl"><span class="pc">  <span class="k">"messages"</span>: [</span><span class="pn">your prompt</span></p>
+      <p class="pl"><span class="pc">    {"role": "user", "content": "What is the date and time?"}</span><span class="pn"></span></p>
+      <p class="pl"><span class="pc">  ]</span><span class="pn"></span></p>
+      <p class="pl"><span class="pc">}</span><span class="pn"></span></p>
+    </div>
+
+    <p class="callout is-wide is-takeaway"><span class="takeaway-label">Take away</span>
+      The first prompt builds a structured request, with the
+      available tools the LLM may ask for.</p>
+  </div>
+
+  <div class="slide-foot">
+    <span class="foot-num">07 / 20</span>
+    <span class="foot-nav"><a href="#s6" rel="prev">Previous</a><a href="#s8" rel="next">Next</a></span>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<section class="slide" id="s8" style="--at: 40.00%">
+  <div class="slide-head">
+    <h2 class="slide-title">Turn 1: the LLM asks for an action</h2>
+  </div>
+
+  <div class="slide-body is-centred">
+    <p class="lead">The job: pre-prints in immunology, published yesterday. The LLM
+      cannot work out yesterday from nothing, so its first move is to ask.</p>
+
+    <div class="turncard">
+      <div class="turncard-head">
+        <span class="turncard-n">TURN 1</span>
+        <span class="turncard-for">one request to the LLM, one answer back</span>
+      </div>
+
+      <div class="turncard-body">
+        <div>
+          <span class="turncard-who">the LLM returns a tool call</span>
+          <p class="turncard-payload">{"tool": "bash",
+ "arguments": {"command": "date +%F"}}</p>
+        </div>
+
+        <div>
+          <span class="turncard-who">the harness runs it and answers</span>
+          <p class="turncard-payload is-run"><span class="run-line">$ date +%F</span>2026-12-08</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="callout is-wide is-takeaway"><span class="takeaway-label">Take away</span>
+      One turn is one request to the LLM. It cannot use a
+      result it has not been handed yet, so the date arrives here and the search that
+      needs it waits for turn 2.</p>
+  </div>
+
+  <div class="slide-foot">
+    <span class="foot-num">08 / 20</span>
+    <span class="foot-nav"><a href="#s7" rel="prev">Previous</a><a href="#s9" rel="next">Next</a></span>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<section class="slide" id="s9" style="--at: 45.00%">
+  <div class="slide-head">
+    <h2 class="slide-title">Turn 2: the search, through an MCP server to bioRxiv</h2>
+  </div>
+
+  <div class="slide-body is-centred">
+    <p class="lead">Turn 1 gave the LLM the date. It now sends the search it was
+      holding back.</p>
+
+    <div class="exchange">
+      <div class="pseudo is-trace">
+        <p class="pl"><span class="pc">search_preprints</span><span class="pn">the LLM: one name from its tool list</span></p>
+        <p class="pl"><span class="pc">    category:  "immunology"</span><span class="pn">with these arguments</span></p>
+        <p class="pl"><span class="pc">    date_from: "2026-12-07"</span><span class="pn"></span></p>
+        <p class="pl"><span class="pc">    date_to:   "2026-12-07"</span><span class="pn"></span></p>
+        <p class="pl"><span class="pc"><i class="hop">→</i> MCP tools/call, to the bioRxiv server</span><span class="pn">the harness</span></p>
+        <p class="pl"><span class="pc"><i class="hop">→</i> GET api.biorxiv.org/details/…</span><span class="pn">the MCP server</span></p>
+        <p class="pl"><span class="pc"><i class="hop">←</i> 286 records, new or revised</span><span class="pn">bioRxiv</span></p>
+        <p class="pl"><span class="pc"><i class="hop">←</i> 16 of them in immunology</span><span class="pn">the MCP server</span></p>
+        <p class="pl"><span class="pc"><i class="hop">←</i> 16 records, into the context</span><span class="pn">the harness</span></p>
+      </div>
+
+      <div class="reply">
+        <span class="reply-head">What came back
+          <span class="reply-what">one record each, 16 in total</span></span>
+
+        <ul class="reply-list">
+          <li>
+            <span class="reply-title">Neutrophils support brown adipose tissue function in the cold</span>
+            <span class="reply-doi">10.64898/2026.12.03.770604</span>
+          </li>
+          <li>
+            <span class="reply-title">CCL3 Therapy Boosts Immunotherapy Efficacy Against Glioma through Increased Systemic T-cell Numbers</span>
+            <span class="reply-doi">10.64898/2026.12.04.771430</span>
+          </li>
+          <li>
+            <span class="reply-title">Autophagy disruption primes CAR-T cell metabolism for sustained rejection of ovarian tumors</span>
+            <span class="reply-doi">10.1101/2025.10.09.681473</span>
+          </li>
+          <li class="is-more">… and 13 more</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="callout is-wide is-takeaway"><span class="takeaway-label">Take away</span>
+      The LLM chose one name from a list of tools and filled in
+      two dates. Every hop after that is code somebody wrote, and you can read it.</p>
+
+    <p class="note">MCP, the Model Context Protocol, is how a harness calls tools that
+      another program advertises<a class="ref" href="#s19">4</a>. This server needs no
+      key.</p>
+  </div>
+
+  <div class="slide-foot">
+    <span class="foot-num">09 / 20</span>
+    <span class="foot-nav"><a href="#s8" rel="prev">Previous</a><a href="#s10" rel="next">Next</a></span>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<section class="slide" id="s10" style="--at: 50.00%">
+  <div class="slide-head">
+    <h2 class="slide-title">The final turn: the LLM stops, or a limit stops it</h2>
+  </div>
+
+  <div class="slide-body is-centred">
+    <div class="exchange is-even">
+      <div class="turncard">
+        <div class="turncard-head">
+          <span class="turncard-n">THE LAST TURN</span>
+          <span class="turncard-for">one request, one answer, one signal</span>
+        </div>
+
+        <div class="turncard-body is-single">
+          <div>
+            <span class="turncard-who">the LLM returns text, and names why it stopped</span>
+            <p class="turncard-payload">{"stop_reason": "end_turn", "content": "…"}</p>
+          </div>
+
+          <div>
+            <span class="turncard-who">what you read</span>
+            <p class="turncard-answer">Sixteen preprints went up on the immunology
+              board yesterday. One of them is a TCR specificity model worth your
+              time. I have written the list and the script into <em>digest.md</em>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="frame frame-harness">
+        <span class="frame-head">What the harness does with the signal
+          <span class="frame-where">one signal, one decision</span></span>
+
+        <table class="table">
+          <thead>
+            <tr><th>the signal</th><th>the harness</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>tool_use</td><td>runs the tool and goes round again</td></tr>
+            <tr><td>end_turn</td><td>the run is over; your next message starts another</td></tr>
+            <tr><td>max_tokens</td><td>cut off at the cap: stops, or asks for the rest</td></tr>
+            <tr><td>refusal</td><td>declined: nothing ran, nothing to use</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="callout is-wide is-takeaway"><span class="takeaway-label">Take away</span>
+      The loop goes round while the LLM keeps asking for
+      actions. When it needs an answer from you, it ends the run instead — and your
+      reply starts the next one.</p>
+
+    <p class="note">A <b>turn</b> is one request to the LLM and the reply to it. A
+      <b>run</b> is everything from your prompt to the stop signal: many turns, one
+      task. Anthropic names the field stop_reason; OpenAI names it finish_reason<a class="ref" href="#s19">3</a>.</p>
+  </div>
+
+  <div class="slide-foot">
+    <span class="foot-num">10 / 20</span>
+    <span class="foot-nav"><a href="#s9" rel="prev">Previous</a><a href="#s11" rel="next">Next</a></span>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<section class="slide" id="s11" style="--at: 55.00%">
+  <div class="slide-head">
+    <h2 class="slide-title">The loop extended: tools, MCP servers and skills</h2>
+  </div>
+
+  <div class="slide-body is-centred">
+    <div class="figure-split is-plate">
+      <figure class="figure">
+        <img src="agentic_loop_react_overview_with_tools_mcp_skills.jpg"
+             alt="The ReAct loop, extended: beside the LLM’s think and act steps sits a panel
+                  of tools and APIs, MCP servers, and skills and workflows. A tool call goes
+                  out from the LLM to that panel; what those capabilities return is brought
+                  into the context on the way back to think, and executed in the environment
+                  by the harness.">
+        <figcaption>Figure: ReAct agentic loop, extended with tools, MCP servers and
+          skills. Made with AI assistance from a human prompt.</figcaption>
+      </figure>
+
+      <div>
+        <p class="lead">This is the loop from slide 04, with three more things the
+          harness can hand the LLM.</p>
+        <p class="figure-note">Tools are the built-in verbs. An MCP server adds verbs
+          from another program. A skill is a written procedure, loaded when its one-line
+          description matches the job<a class="ref" href="#s19">5</a>.</p>
+        <p class="callout">All three arrive as text in the request. Slides 13 and 14 show
+          where each one lands, and what it costs there.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="foot-num">11 / 20</span>
+    <span class="foot-nav"><a href="#s10" rel="prev">Previous</a><a href="#s12" rel="next">Next</a></span>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<section class="slide" id="s12" style="--at: 60.00%">
+  <div class="slide-head">
+    <h2 class="slide-title">Reasoning, and what it costs</h2>
+  </div>
+
+  <div class="slide-foot">
+    <span class="foot-num">12 / 20</span>
+    <span class="foot-nav"><a href="#s11" rel="prev">Previous</a><a href="#s13" rel="next">Next</a></span>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<section class="slide" id="s13" style="--at: 65.00%">
+  <div class="slide-head">
+    <h2 class="slide-title">Where a tool, a skill and an MCP server each land in the
+      request</h2>
+  </div>
+
+  <div class="slide-body is-centred">
+    <div class="pseudo is-code">
+      <p class="pl"><span class="pc">{</span><span class="pn"></span></p>
+      <p class="pl"><span class="pc">  <span class="k">"system"</span>: "You are a research assistant. …</span><span class="pn"></span></p>
+      <p class="pl"><span class="pc">     Skills available:</span><span class="pn">the skill index: one</span></p>
+      <p class="pl"><span class="pc">     immunology-review — Apply immunological nomenclature</span><span class="pn">name and one line;</span></p>
+      <p class="pl"><span class="pc">       and evidence standards to a claim. Use when the task</span><span class="pn">the body stays</span></p>
+      <p class="pl"><span class="pc">       concerns immune cells, cytokines or vaccine data. …",</span><span class="pn">on disk</span></p>
+      <p class="pl"><span class="pc">  <span class="k">"tools"</span>: [</span><span class="pn"></span></p>
+      <p class="pl"><span class="pc">    {"name": "bash",</span><span class="pn">built into the harness</span></p>
+      <p class="pl"><span class="pc">     "description": "Run a shell command …",</span><span class="pn"></span></p>
+      <p class="pl"><span class="pc">     "input_schema": { … }},</span><span class="pn"></span></p>
+      <p class="pl"><span class="pc">    {"name": "search_preprints",</span><span class="pn">fetched from the MCP</span></p>
+      <p class="pl"><span class="pc">     "description": "Search bioRxiv …",</span><span class="pn">server at start-up,</span></p>
+      <p class="pl"><span class="pc">     "input_schema": { … }},</span><span class="pn">same shape as above</span></p>
+      <p class="pl"><span class="pc">  ]</span><span class="pn"></span></p>
+      <p class="pl"><span class="pc">}</span><span class="pn"></span></p>
+    </div>
+
+    <p class="callout is-wide is-takeaway"><span class="takeaway-label">Take away</span>
+      Two of the three arrive as tool definitions, and add an
+      action. A skill arrives as prose in the system prompt and adds know-how only: it
+      cannot do anything the tools below it cannot already do.</p>
+
+    <p class="note">Shapes follow the MCP tool definition<a class="ref" href="#s19">4</a>
+      and the three skill levels<a class="ref" href="#s19">5</a>.</p>
+  </div>
+
+  <div class="slide-foot">
+    <span class="foot-num">13 / 20</span>
+    <span class="foot-nav"><a href="#s12" rel="prev">Previous</a><a href="#s14" rel="next">Next</a></span>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<section class="slide" id="s14" style="--at: 70.00%">
+  <div class="slide-head">
+    <h2 class="slide-title">What each one costs, and what each one grants</h2>
+  </div>
+
+  <div class="slide-body is-centred">
+    <table class="table is-wide">
+      <caption>Sent with the request, on every turn, for as long as it is installed</caption>
+      <thead>
+        <tr>
+          <th></th>
+          <th>what the LLM receives</th>
+          <th>what it costs</th>
+          <th>what it grants</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Tool</th>
+          <td>name, description, argument schema</td>
+          <td>the whole schema, every turn</td>
+          <td>one action</td>
+        </tr>
+        <tr>
+          <th scope="row">MCP server</th>
+          <td>the same three fields, once per tool it lists</td>
+          <td>every tool it lists, every turn, while connected</td>
+          <td>whatever that server can reach</td>
+        </tr>
+        <tr>
+          <th scope="row">Skill</th>
+          <td>a name and one line, in the system prompt</td>
+          <td>that line only, until its body is loaded</td>
+          <td>know-how, and no access of its own</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="verdict"><span class="takeaway-label">Take away</span>
+      A skill is not a tool. An MCP server is a delivery route for tools.</p>
+
+    <p class="note">That is the whole overlap: connecting a server adds tool definitions
+      you did not write.</p>
+  </div>
+
+  <div class="slide-foot">
+    <span class="foot-num">14 / 20</span>
+    <span class="foot-nav"><a href="#s13" rel="prev">Previous</a><a href="#s15" rel="next">Next</a></span>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<section class="slide" id="s15" style="--at: 75.00%">
+  <div class="slide-head">
+    <h2 class="slide-title">What runs where, and under whose permissions</h2>
+  </div>
+
+  <div class="slide-body is-centred">
+    <figure class="figure is-plate">
+      <img src="agentic_loop_react_overview_network_boundaries.jpg"
+           alt="Three boundaries side by side. The LLM service, owned and run by the AI
+                provider, is reached over HTTPS. The agent harness, owned and run by the
+                client, holds the orchestrator, the loop and the observation step. The MCP
+                servers, owned and run by the tool provider or a dedicated host, reach
+                databases, APIs and files. Each pair is separated by a labelled network
+                boundary.">
+      <figcaption>Figure: where each part runs, and who owns it. Made with AI
+        assistance from a human prompt.</figcaption>
+    </figure>
+
+    <p class="callout is-wide is-takeaway"><span class="takeaway-label">Take away</span>
+      The harness, and everything it starts, runs as you. A
+      remote server runs on the credential you gave it. The LLM runs on your account,
+      under terms you did not write.</p>
+  </div>
+
+  <div class="slide-foot">
+    <span class="foot-num">15 / 20</span>
+    <span class="foot-nav"><a href="#s13" rel="prev">Previous</a><a href="#s16" rel="next">Next</a></span>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<section class="slide" id="s16" style="--at: 80.00%">
+  <div class="slide-head">
+    <h2 class="slide-title">What an agent can do and see</h2>
+  </div>
+
+  <div class="slide-body is-centred">
+    <p class="lead">The harness is a program you started. Everything it runs carries
+      your name.</p>
+
+    <div class="expose">
+      <div class="expose-head">
+        <span>an ordinary command</span>
+        <span>what it hands over</span>
+      </div>
+
+      <div class="expose-row">
+        <code class="expose-do">cat ~/.ssh/id_ed25519</code>
+        <span class="expose-then">the private key, printed into the context, on its way
+          to the provider</span>
+      </div>
+
+      <div class="expose-row">
+        <code class="expose-do">cat ~/.aws/credentials</code>
+        <span class="expose-then">cloud access keys, in plain text, in the same
+          context</span>
+      </div>
+
+      <div class="expose-row">
+        <code class="expose-do">grep -r password ~</code>
+        <span class="expose-then">whatever a colleague left in a config file, found for
+          you</span>
+      </div>
+
+      <div class="expose-row is-keep">
+        <code class="expose-do">pbpaste</code>
+        <span class="expose-then">whatever you copied last — the password from your
+          vault, no permission asked, no dialog to click</span>
+      </div>
+
+      <div class="expose-row">
+        <code class="expose-do">curl -d @notes.md https://…</code>
+        <span class="expose-then">a local file turned into an outbound request</span>
+      </div>
+    </div>
+
+    <p class="callout is-wide is-takeaway"><span class="takeaway-label">Take away</span>
+      Nothing here needs a vulnerability: same shell, same
+      user, same permissions. What is new is that an LLM chooses the steps.</p>
+
+    <p class="note">ssh-agent signs with your key without ever revealing it. Keeping a
+      secret out of the prompt is not the same as keeping it out of reach.</p>
+  </div>
+
+  <div class="slide-foot">
+    <span class="foot-num">16 / 20</span>
+    <span class="foot-nav"><a href="#s15" rel="prev">Previous</a><a href="#s17" rel="next">Next</a></span>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<section class="slide" id="s17" style="--at: 85.00%">
+  <div class="slide-head">
+    <h2 class="slide-title">“My harness asks before it acts”</h2>
+  </div>
+
+  <div class="slide-body is-centred">
+    <div class="claim">
+      <div class="claim-say">
+        <p class="statement">Approve every call, and you have not made the agent safe.
+          You have made yourself the slowest part of it.</p>
+
+        <p class="figure-note">The recorded session this deck draws on made 34 tool
+          calls in nine turns. Ask about each, and one task becomes 34 questions.</p>
+      </div>
+
+      <figure class="figure">
+        <img src="human_stressed_harness_approval.jpg"
+             alt="Cartoon of a haggard person at a desk late at night, surrounded by speech
+                  bubbles reading Allow? Approve? Grant permission? Allow access? Permit
+                  execution? Confirm? Yes or no? A dialog on the screen asks to approve
+                  request #4921. A sticky note says babysit harness 24/7; a stack of
+                  papers says real work 0 percent done; a note reads actual work deadline
+                  today.">
+        <figcaption>Figure: the reviewer becomes the bottleneck. Made with AI assistance
+          from a human prompt.</figcaption>
+      </figure>
+    </div>
+
+    <p class="verdict"><span class="takeaway-label">Take away</span>
+      The runs worth handing over are the long ones. The long ones are the ones nobody
+      sits through.</p>
+  </div>
+
+  <div class="slide-foot">
+    <span class="foot-num">17 / 20</span>
+    <span class="foot-nav"><a href="#s16" rel="prev">Previous</a><a href="#s18" rel="next">Next</a></span>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<section class="slide" id="s18" style="--at: 90.00%">
+  <div class="slide-head">
+    <h2 class="slide-title">Putting it in a box: a policy with kernel enforcement</h2>
+  </div>
+
+  <div class="slide-body is-centred">
+    <figure class="figure is-plate is-band">
+      <img src="how-box-works.png"
+           alt="An agent runs inside an operating system sandbox, inside the box. Its
+                requests reach files, commands, the network and MCP tools only through
+                Box, which checks each one against the policy it compiled, and stops the
+                denied ones there.">
+      <figcaption>Figure: how Strands Box works (strands-agents/box on GitHub),
+        reproduced unmodified<a class="ref" href="#s19">7</a>. The agent runs in an OS
+        sandbox inside the box; Box checks each request against your policy before it
+        reaches files, commands, the network or MCP tools, and denied requests stop
+        there.</figcaption>
+    </figure>
+
+    <p class="callout is-wide is-takeaway"><span class="takeaway-label">Take away</span>
+      Strands Box compiles
+      a policy into kernel restrictions: Seatbelt on macOS, namespaces and
+      seccomp on Linux. The harness runs inside them, so the kernel refuses what the
+      policy denies whatever the harness decides.</p>
+  </div>
+
+  <div class="slide-foot">
+    <span class="foot-num">18 / 20</span>
+    <span class="foot-nav"><a href="#s17" rel="prev">Previous</a><a href="#s19" rel="next">Next</a></span>
+  </div>
+</section>
+
+<section class="slide" id="s19" style="--at: 95.00%">
+  <div class="slide-head">
+    <h2 class="slide-title">References and further reading</h2>
+  </div>
+
+  <div class="slide-body is-centred">
+    <p class="lead">Every number and every borrowed claim, in one place.</p>
+
+    <ol class="refs">
+      <li>
+        <p class="refs-what">The ReAct paper: the loop, and the names of its three
+          steps.</p>
+        <p class="refs-cite">Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I.,
+          Narasimhan, K., Cao, Y. <cite>ReAct: Synergizing Reasoning and Acting in
+          Language Models.</cite> ICLR 2023. arXiv:2210.03629.
+          arxiv.org/abs/2210.03629</p>
+      </li>
+
+      <li>
+        <p class="refs-what">The same three steps, named reason, act and observe, in
+          vendor documentation.</p>
+        <p class="refs-cite">Google Cloud. <cite>Core concepts of AI agents.</cite>
+          cloud.google.com/resources/core-concepts-ai-agents</p>
+      </li>
+
+      <li>
+        <p class="refs-what">The request body on slide 07, and the stop signals on
+          slide 10 — the same field under two names.</p>
+        <p class="refs-cite">Anthropic. <cite>Messages API</cite> and <cite>Handling
+          stop reasons.</cite> docs.claude.com/en/api/messages · OpenAI.
+          <cite>Chat object</cite>, field <code>finish_reason</code>.
+          platform.openai.com/docs/api-reference/chat/object</p>
+      </li>
+
+      <li>
+        <p class="refs-what">MCP, the protocol slide 09 goes through.</p>
+        <p class="refs-cite">Model Context Protocol. <cite>Specification,
+          2025-06-18.</cite>
+          modelcontextprotocol.io/specification/2025-06-18</p>
+      </li>
+
+      <li>
+        <p class="refs-what">Skills: the name and the description travel in the system
+          prompt, the body loads when it matches.</p>
+        <p class="refs-cite">Anthropic. <cite>Agent Skills</cite>, overview, on
+          progressive disclosure.
+          docs.claude.com/en/docs/agents-and-tools/agent-skills/overview</p>
+      </li>
+
+      <li>
+        <p class="refs-what">The pre-print counts on slide 09: 286 records posted or
+          revised, 16 of them in immunology.</p>
+        <p class="refs-cite">bioRxiv API, queried for 7 December 2026.
+          api.biorxiv.org/details/biorxiv/2026-12-07/2026-12-07/0</p>
+      </li>
+
+      <li>
+        <p class="refs-what">The figure on slide 18, and the sandbox mechanisms named
+          beside it.</p>
+        <p class="refs-cite">Strands Agents. <cite>Strands Box</cite>, Apache-2.0.
+          Figure from <cite>How Box works</cite>; the enforcement from <cite>macOS
+          enforcement</cite> and <cite>Linux enforcement.</cite>
+          github.com/strands-agents/box</p>
+      </li>
+    </ol>
+  </div>
+
+  <div class="slide-foot">
+    <span class="foot-num">19 / 20</span>
+    <span class="foot-nav"><a href="#s18" rel="prev">Previous</a><a href="#s20" rel="next">Next</a></span>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<section class="slide close dark" id="s20" style="--at: 100.00%">
+  <div class="slide-head">
+    <h2 class="slide-title">Thanks, and good luck</h2>
+  </div>
+
+  <div class="slide-body">
+    <figure class="figure is-close">
+      <img src="santa_claus_pi_harness.jpg"
+           alt="Santa Claus drives a sleigh through a snowy forest at night under the
+                northern lights. Reindeer pull it in harness, joined by glowing teal lines,
+                with brass nameplates reading Sonnet, Mistral and Astra; two more are
+                partly hidden behind them. Each animal wears a small circular pi badge on
+                its chest strap.">
+      <figcaption>Figure: four models in one harness, and someone still holding the
+        reins. Made with AI assistance from a human prompt.</figcaption>
+    </figure>
+  </div>
+
+  <div class="slide-foot">
+    <span class="foot-num">20 / 20</span>
+    <span class="foot-nav"><a href="#s19" rel="prev">Previous</a><a href="#s21" rel="next">Next</a></span>
+  </div>
+</section>
+
+<section class="slide" id="s21" style="--at: 100.00%">
+  <div class="slide-head">
+    <h2 class="slide-title">Example slide: the pieces</h2>
+  </div>
+  <div class="slide-body">
+    <p class="lead">Every component the deck draws, on one page.</p>
+
+    <div class="split">
+      <div class="prose">
+        <p>Body text at the measure a real slide will hold. Serif for prose,
+          because a person wrote it. Machine output is set in mono, as in
+          <code>search_preprints</code> or <code>--date-from</code>.</p>
+        <ul class="bullets">
+          <li>A bullet carrying one claim.</li>
+          <li>Another, to show the rhythm.</li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="code-caption">Ordered, where order is the point</p>
+        <ol class="steps">
+          <li>The LLM produces a request. Nothing has run.</li>
+          <li>The harness checks name, arguments, policy, budget.</li>
+          <li>The harness executes and appends the result.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="split">
+      <pre class="code"><code>{"name": "search_preprints",
+ "arguments": {"category": "immunology"}}</code></pre>
+
+      <table class="table">
+        <caption>Small text, hairline rows, one weight change</caption>
+        <thead>
+          <tr><th>Where</th><th>What runs there</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Provider</td><td>The LLM and its reasoning</td></tr>
+          <tr><td>Your login</td><td>The harness, its loop and approvals</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="split">
+      <div class="transcript">
+        <div class="turn is-you">
+          <span class="turn-who">You</span>
+          <p class="turn-said">What is today’s date?</p>
+        </div>
+        <div class="turn is-app">
+          <span class="turn-who">The app</span>
+          <p class="turn-trace">→ <b>Bash</b>  date "+DATE: %Y-%m-%d"<br>
+            &nbsp;&nbsp;DATE: 2026-12-08</p>
+          <p class="turn-said">Today is Tuesday, 8 December 2026.</p>
+        </div>
+      </div>
+      <p class="callout">A callout beside a figure holds one remark about it.</p>
+    </div>
+
+    <div class="ramp">
+      <div><i></i><span>#0F325E</span></div>
+      <div><i></i><span>#005E8A</span></div>
+      <div><i></i><span>#008B9D</span></div>
+      <div><i></i><span>#00B696</span></div>
+      <div><i></i><span>#84DC7E</span></div>
+      <div><i></i><span>#F9F871</span></div>
+    </div>
+
+    <p class="note">The palette ramp above was generated with mycolor.space from
+      <code>#296073</code> — mycolor.space/?hex=%23296073&amp;sub=1 — and every pair used
+      for text was then measured for contrast against the ground it sits on.</p>
+  </div>
+  <div class="slide-foot">
+    <span class="foot-num">reference sheet · not delivered</span>
+    <span class="foot-nav"><a href="#s21" rel="prev">Previous</a><span class="is-off">Next</span></span>
+  </div>
+</section>
+
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+name: Deploy slides to GitHub Pages
+
+# Publishes the "From text to action" deck on every push to main.
+#
+# The deck is plain HTML, CSS and woff2 — no build step, no dependencies, nothing to
+# install. This workflow therefore does not build anything: it checks the folder, then
+# uploads it. The check is the only real work, and it exists because of one specific
+# failure mode: macOS is case-insensitive while the Pages host and this runner are not,
+# so `Topic.JPG` referenced as `topic.jpg` renders for the author and 404s for everyone
+# else. The same check catches a file that was never committed.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "from-model-to-agents/presentation/**"
+      - ".github/workflows/pages.yml"
+  # Pages > Build and deployment > Source: "GitHub Actions" also offers a manual run.
+  # Keeping workflow_dispatch means a re-publish does not require an empty commit.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time. Do not cancel one that is running: a cancelled deployment can
+# leave the Pages site with no published version.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check the deck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Every referenced file exists, with the right case
+        working-directory: from-model-to-agents/presentation
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+
+          html = open("index.html", encoding="utf-8").read()
+          css = open("theme.css", encoding="utf-8").read()
+
+          refs = {m.group(1) for m in re.finditer(r'(?:src|href)="([^"#:]+)"', html)}
+          refs |= {m.group(1) for m in re.finditer(r'url\("([^"]+)"\)', css)}
+          refs = {r for r in refs if not r.startswith(("http://", "https://", "//", "data:"))}
+
+          failures = []
+          for ref in sorted(refs):
+              # Pages serves the folder as a site root; a leading slash escapes it.
+              if ref.startswith("/"):
+                  failures.append(f"{ref}: absolute path, will escape the published folder")
+                  continue
+              path = ref
+              if not os.path.exists(path):
+                  failures.append(f"{ref}: missing")
+                  continue
+              # Exact-case check, component by component.
+              cur = "."
+              for part in path.split("/"):
+                  if part not in os.listdir(cur):
+                      failures.append(f"{ref}: case mismatch at '{part}'")
+                      break
+                  cur = os.path.join(cur, part)
+
+          if failures:
+              print("Broken references:")
+              print("\n".join("  " + f for f in failures))
+              sys.exit(1)
+          print(f"{len(refs)} local references, all present with matching case.")
+
+          # The deck must not reach the network: it is a projector deck that may run from
+          # a USB stick. A CDN link would break that promise and silently work in CI.
+          external = [r for r in refs if r.startswith(("http://", "https://", "//"))]
+          if external:
+              print("External references found, which this deck does not allow:")
+              print("\n".join("  " + r for r in external))
+              sys.exit(1)
+          PY
+
+      - name: The deck has no JavaScript
+        working-directory: from-model-to-agents/presentation
+        run: |
+          if grep -n "<script" index.html; then
+            echo "index.html contains a <script> tag; this deck is CSS-only."
+            exit 1
+          fi
+          echo "No <script> tags."
+
+      - name: Only the deck's own files are published
+        working-directory: from-model-to-agents/presentation
+        run: |
+          # The folder is published as-is, so an unexpected file is served too. While
+          # editing, cache-busted copies accumulate (x3.css, z7.html, ...) because the
+          # browser keeps a stylesheet it has already seen. Catch them here rather than
+          # publishing them.
+          stray=$(find . -maxdepth 1 -type f \
+            ! -name 'index.html' \
+            ! -name 'theme.css' \
+            \( -name '*.css' -o -name '*.html' -o -name '*.htm' -o -name '.DS_Store' \) \
+            -print)
+          if [ -n "$stray" ]; then
+            echo "Unexpected files at the top of the deck folder:"
+            echo "$stray"
+            exit 1
+          fi
+          echo "Top level holds index.html, theme.css, fonts/ and the images only."
+
+  deploy:
+    name: Publish
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          # Only the deck. The markdown notes beside it are not part of the site, and the
+          # `presentation/README.md` would be served as a raw file if the whole folder
+          # went up.
+          path: from-model-to-agents/presentation
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
